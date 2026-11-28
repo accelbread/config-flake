@@ -19,13 +19,25 @@
     config.rocmSupport = true;
   };
 
-  ab.hardware = {
-    cpu.amd.enable = true;
-    gpu.amd.enable = true;
-    memory.ecc.enable = true;
-    disk.sata.enable = true;
-    wireless.intel.ax200-ax210.enable = true;
-    audio.realtek.alc882.enable = true;
+  ab = {
+    hardware = {
+      cpu.amd.enable = true;
+      gpu.amd.enable = true;
+      memory.ecc.enable = true;
+      disk.sata.enable = true;
+      wireless.intel.ax200-ax210.enable = true;
+      audio.realtek.alc882.enable = true;
+    };
+    dconf.all = {
+      "org/gnome/desktop/peripherals/touchpad" = {
+        speed = 0.6;
+      };
+      "org/gnome/settings-daemon/plugins/power" = {
+        power-button-action = "interactive";
+        sleep-inactive-ac-type = "nothing";
+      };
+    };
+    tailscale.extraConfig.advertiseExitNode = true;
   };
 
   networking = {
@@ -35,8 +47,6 @@
       add rule inet forwarding forward oifname "tailscale0" ct state established,related accept
     '';
   };
-
-  ab.tailscale.extraConfig.advertiseExitNode = true;
 
   boot = {
     lanzaboote.autoEnrollKeys.includeChecksumsFromTPM = true;
@@ -108,16 +118,6 @@
   };
 
   hardware.graphics.enable32Bit = false;
-
-  ab.dconf.all = {
-    "org/gnome/desktop/peripherals/touchpad" = {
-      speed = 0.6;
-    };
-    "org/gnome/settings-daemon/plugins/power" = {
-      power-button-action = "interactive";
-      sleep-inactive-ac-type = "nothing";
-    };
-  };
 
   hjem.users.archit.files.".config/wireplumber/wireplumber.conf.d/local.conf".source =
     ./wireplumber.conf;
