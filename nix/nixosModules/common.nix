@@ -20,7 +20,6 @@ let
     ;
   inherit (lib)
     genAttrs
-    getExe
     mergeAttrs
     mkForce
     mkIf
@@ -68,9 +67,10 @@ in
 
   nix = {
     package = pkgs.nixVersions.latest;
-    registry = genAttrs [ "self" "nixpkgs" ] (n: {
-      flake = inputs.${n};
-    });
+    registry = {
+      system.flake = inputs.self;
+      nixpkgs.flake = inputs.nixpkgs;
+    };
     channel.enable = false;
     settings = {
       experimental-features = [

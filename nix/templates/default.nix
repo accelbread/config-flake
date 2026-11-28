@@ -14,7 +14,7 @@ lib.fix (
   }
   // lib.mapAttrs genTemplate {
     shell = "Template Nix devShell.";
-    quickshell = "Envrc pointing to self flake.";
+    quickshell = "Envrc pointing to system flake.";
     elisp-package = "Template Emacs package.";
     c-bin = "Template C application.";
     rust-bin = "Template Rust application.";

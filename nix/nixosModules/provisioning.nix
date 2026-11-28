@@ -177,7 +177,7 @@ in
             nix = {
               package = pkgs.nixVersions.latest;
               registry = {
-                self.flake = inputs.self;
+                system.flake = inputs.self;
                 nixpkgs.flake = inputs.nixpkgs;
               };
               settings = {
