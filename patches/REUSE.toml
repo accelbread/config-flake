@@ -33,7 +33,10 @@ SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "LGPL-2.0-or-later"
 
 [[annotations]]
-path = "xdg-desktop-portal-gnome/**"
+path = [
+  "xdg-desktop-portal-gnome/**",
+  "convey/**",
+]
 SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "LGPL-2.1-or-later"
 

@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Archit Gupta <archit@accelbread.com>
+Date: Sat, 28 Nov 2026 19:47:41 -0800
+Subject: [PATCH] Download all mail by default
+
+---
+ src/engine/api/convey-account-information.vala | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/engine/api/convey-account-information.vala b/src/engine/api/convey-account-information.vala
+index 9d9ddab..9a26f8d 100644
+--- a/src/engine/api/convey-account-information.vala
++++ b/src/engine/api/convey-account-information.vala
+@@ -9,7 +9,7 @@
+ public class Convey.AccountInformation : BaseObject {
+ 
+ 
+-    public const int DEFAULT_PREFETCH_PERIOD_DAYS = 14;
++    public const int DEFAULT_PREFETCH_PERIOD_DAYS = -1;
+ 
+ 
+     /** The next ordinal that should be allocated for an account. */
