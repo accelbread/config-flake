@@ -37,6 +37,7 @@
     "rcu_nocbs=all"
     "workqueue.power_efficient=1"
     "pcie_aspm.policy=powersupersave"
+    "usbcore.authorized_default=0"
   ];
 
   hardware.bluetooth = {
