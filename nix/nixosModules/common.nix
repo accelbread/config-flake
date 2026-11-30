@@ -187,8 +187,6 @@ in
 
   time.timeZone = "America/Los_Angeles";
 
-  location.provider = "geoclue2";
-
   security = {
     tpm2.enable = true;
     sudo.enable = false;
@@ -239,7 +237,6 @@ in
         IPAddressAllow = "localhost 100.64.0.0/10";
         IPAddressDeny = "any";
       };
-      colord.path = [ pkgs.argyllcms ];
       # Nixpkgs adds invalid empty LimitMEMLOCK=
       jitterentropy.serviceConfig.LimitMEMLOCK = mkForce config.services.jitterentropy-rngd.memlockLimit;
     };
@@ -307,6 +304,7 @@ in
       IPCAllowedGroups = [ "wheel" ];
       implicitPolicyTarget = mkIf (config.services.usbguard.rules == null) "allow";
     };
+    pcscd.enable = true;
     avahi.enable = false;
     geoclue2.enableNmea = false;
     udev.packages = with pkgs; [ r8152-udev-rules ];
@@ -340,6 +338,7 @@ in
   fonts = {
     enableDefaultPackages = false;
     packages = with pkgs; [
+      adwaita-fonts
       dejavu_fonts
       liberation_ttf
       gyre-fonts
@@ -414,12 +413,6 @@ in
     };
   };
 
-  qt = {
-    enable = true;
-    platformTheme = "gnome";
-    style = "adwaita-dark";
-  };
-
   preservation = {
     enable = true;
     preserveAt =
@@ -443,7 +436,6 @@ in
           directories =
             map privDir [
               "/etc/NetworkManager/system-connections"
-              "/var/lib/bluetooth"
               "/var/lib/private/tailscale"
             ]
             ++ [

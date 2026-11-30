@@ -19,12 +19,14 @@ if [[ ! -e /persist/state/system/keys/remote_build_ssh_key ]]; then
         -C "$hostname remotebuild" \
         -f /persist/state/system/keys/remote_build_ssh_key
 fi
-if [[ ! -s ~archit/.ssh/id_ed25519_sk ]]; then
-    ssh-keygen -t ed25519-sk -O verify-required -N "" -C "archit@$hostname" \
-        -f ~archit/.ssh/id_ed25519_sk <<< y
-fi
-if [[ ! -e ~archit/.ssh/id_ed25519_sk.pub ]]; then
-    ssh-keygen -y -f ~archit/.ssh/id_ed25519_sk > ~archit/.ssh/id_ed25519_sk.pub
+if @desktop@; then
+    if [[ ! -s ~archit/.ssh/id_ed25519_sk ]]; then
+        ssh-keygen -t ed25519-sk -O verify-required -N "" -C "archit@$hostname" \
+            -f ~archit/.ssh/id_ed25519_sk <<< y
+    fi
+    if [[ ! -e ~archit/.ssh/id_ed25519_sk.pub ]]; then
+        ssh-keygen -y -f ~archit/.ssh/id_ed25519_sk > ~archit/.ssh/id_ed25519_sk.pub
+    fi
 fi
 
 set +x
@@ -50,14 +52,16 @@ ssh-keygen \
     -n remotebuild \
     -O no-touch-required \
     /persist/state/system/keys/remote_build_ssh_key.pub
-ssh-keygen \
-    -s @flake@/misc/ssh_ca_key.pub \
-    -D @yubico-piv-tool@/lib/libykcs11.so \
-    -I "archit@$hostname" \
-    -n archit \
-    ~archit/.ssh/id_ed25519_sk.pub
+if @desktop@; then
+    ssh-keygen \
+        -s @flake@/misc/ssh_ca_key.pub \
+        -D @yubico-piv-tool@/lib/libykcs11.so \
+        -I "archit@$hostname" \
+        -n archit \
+        ~archit/.ssh/id_ed25519_sk.pub
 
-chown archit: ~archit/.ssh/id_ed25519_sk{,.pub,-cert.pub}
+    chown archit: ~archit/.ssh/id_ed25519_sk{,.pub,-cert.pub}
+fi
 
 /run/current-system/sw/bin/systemctl restart sshd.service
 
@@ -91,5 +95,7 @@ provision_x509() {
 provision_x509 /var/lib/x509 "/CN=$hostname/OU=machine" root \
     'extendedKeyUsage=clientAuth,serverAuth' \
     "subjectAltName=DNS:$hostname,DNS:$hostname.fluffy-bebop.ts.net"
-provision_x509 ~archit/.local/share/x509 "/CN=archit@$hostname/OU=user" archit \
-    'extendedKeyUsage=clientAuth'
+if @desktop@; then
+    provision_x509 ~archit/.local/share/x509 "/CN=archit@$hostname/OU=user" archit \
+        'extendedKeyUsage=clientAuth'
+fi

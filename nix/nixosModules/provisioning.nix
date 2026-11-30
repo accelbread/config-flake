@@ -18,6 +18,7 @@ let
 in
 {
   options.ab = {
+    desktop = lib.mkEnableOption "deskop system configuration";
     systemActions = lib.mkOption {
       type = lib.types.lazyAttrsOf lib.types.package;
       default = { };
@@ -130,6 +131,7 @@ in
           ];
           flake = flake.src;
           inherit (pkgs) yubico-piv-tool;
+          desktop = lib.boolToString config.ab.desktop;
           pinAskpass = pkgs.writeShellScript "piv-pin-askpass" ''
             printf '%s\n' "$PKCS11_PIN"
           '';

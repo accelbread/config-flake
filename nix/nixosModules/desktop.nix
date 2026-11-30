@@ -134,7 +134,6 @@ in
     };
     dleyna.enable = false;
     orca.enable = false;
-    pcscd.enable = true;
     xserver.xkb.options = "terminate:ctrl_alt_bksp,compose:caps";
   };
 
@@ -159,39 +158,42 @@ in
         mode = "0755";
       };
     };
-    # Remove when bluez removes AF_ALG use
-    services.bluetooth-generate-irk = {
-      description = "Generate missing Bluetooth IRKs";
-      wantedBy = [ "bluetooth.service" ];
-      before = [ "bluetooth.service" ];
-      after = [ "local-fs.target" ];
-      path = [ pkgs.bluez ];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
+    services = {
+      colord.path = [ pkgs.argyllcms ];
+      # Remove when bluez removes AF_ALG use
+      bluetooth-generate-irk = {
+        description = "Generate missing Bluetooth IRKs";
+        wantedBy = [ "bluetooth.service" ];
+        before = [ "bluetooth.service" ];
+        after = [ "local-fs.target" ];
+        path = [ pkgs.bluez ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
+        script = ''
+          shopt -s nullglob
+          for dev in /sys/class/bluetooth/hci*; do
+            hci=$(basename "$dev")
+            mac=$(hciconfig "$hci" | grep -oP 'BD Address: \K[0-9A-F:]+')
+            if [[ -z "$mac" ]]; then
+              echo "Could not get address for $hci"
+              continue
+            fi
+            adapter="/var/lib/bluetooth/$mac"
+            identity="$adapter/identity"
+            if [[ -f "$identity" ]]; then
+              continue
+            fi
+            mkdir -p "$adapter"
+            irk=$(${pkgs.coreutils}/bin/head -c 16 /dev/urandom | \
+                    ${pkgs.xxd}/bin/xxd -p -c 32)
+            echo "[General]"$'\n'"IdentityResolvingKey=$irk" > "$identity"
+            chmod 600 "$identity"
+            echo "Generated IRK for $mac"
+          done
+        '';
       };
-      script = ''
-        shopt -s nullglob
-        for dev in /sys/class/bluetooth/hci*; do
-          hci=$(basename "$dev")
-          mac=$(hciconfig "$hci" | grep -oP 'BD Address: \K[0-9A-F:]+')
-          if [[ -z "$mac" ]]; then
-            echo "Could not get address for $hci"
-            continue
-          fi
-          adapter="/var/lib/bluetooth/$mac"
-          identity="$adapter/identity"
-          if [[ -f "$identity" ]]; then
-            continue
-          fi
-          mkdir -p "$adapter"
-          irk=$(${pkgs.coreutils}/bin/head -c 16 /dev/urandom | \
-                  ${pkgs.xxd}/bin/xxd -p -c 32)
-          echo "[General]"$'\n'"IdentityResolvingKey=$irk" > "$identity"
-          chmod 600 "$identity"
-          echo "Generated IRK for $mac"
-        done
-      '';
     };
   };
 
@@ -241,6 +243,14 @@ in
   xdg.portal.xdgOpenUsePortal = true;
 
   i18n.inputMethod.ibus.waylandFrontend = true;
+
+  location.provider = "geoclue2";
+
+  qt = {
+    enable = true;
+    platformTheme = "gnome";
+    style = "adwaita-dark";
+  };
 
   environment = {
     gnome.excludePackages = [
@@ -308,37 +318,40 @@ in
     };
   };
 
-  ab.dconf = with lib.gvariant; {
-    gdm."org/gnome/login-screen".logo = "${flake.src + /assets/boot_logo.svg}";
-    all = {
-      "org/gnome/desktop/interface" = {
-        clock-format = "12h";
-        clock-show-weekday = true;
-        color-scheme = "prefer-dark";
-        gtk-theme = "adw-gtk3-dark";
-        locate-pointer = true;
-        accent-color = "purple";
-        icon-theme = "Adwaita-Purple";
-      };
-      "org/gnome/desktop/media-handling" = {
-        automount = false;
-        autorun-never = true;
-      };
-      "org/gnome/desktop/peripherals/mouse" = {
-        accel-profile = "flat";
-      };
-      "org/gnome/desktop/peripherals/touchpad" = {
-        natural-scroll = true;
-      };
-      "org/gnome/desktop/session" = {
-        idle-delay = mkUint32 180;
-      };
-      "org/gnome/settings-daemon/plugins/color" = {
-        night-light-enabled = true;
-        night-light-temperature = mkUint32 4226;
-        night-light-schedule-automatic = false;
-        night-light-schedule-from = 20.0;
-        night-light-schedule-to = 8.0;
+  ab = {
+    desktop = true;
+    dconf = with lib.gvariant; {
+      gdm."org/gnome/login-screen".logo = "${flake.src + /assets/boot_logo.svg}";
+      all = {
+        "org/gnome/desktop/interface" = {
+          clock-format = "12h";
+          clock-show-weekday = true;
+          color-scheme = "prefer-dark";
+          gtk-theme = "adw-gtk3-dark";
+          locate-pointer = true;
+          accent-color = "purple";
+          icon-theme = "Adwaita-Purple";
+        };
+        "org/gnome/desktop/media-handling" = {
+          automount = false;
+          autorun-never = true;
+        };
+        "org/gnome/desktop/peripherals/mouse" = {
+          accel-profile = "flat";
+        };
+        "org/gnome/desktop/peripherals/touchpad" = {
+          natural-scroll = true;
+        };
+        "org/gnome/desktop/session" = {
+          idle-delay = mkUint32 180;
+        };
+        "org/gnome/settings-daemon/plugins/color" = {
+          night-light-enabled = true;
+          night-light-temperature = mkUint32 4226;
+          night-light-schedule-automatic = false;
+          night-light-schedule-from = 20.0;
+          night-light-schedule-to = 8.0;
+        };
       };
     };
   };
@@ -350,6 +363,10 @@ in
       group = "colord";
     };
     cache.directories = [
+      {
+        directory = "/var/lib/bluetooth/";
+        mode = "0700";
+      }
       {
         directory = "/var/cache/ccache";
         mode = "0770";
