@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Archit Gupta <archit@accelbread.com>
+Date: Thu, 3 Dec 2026 20:42:17 -0800
+Subject: [PATCH] deps: Update rustls to 0.23.48
+
+Rustls 0.23.48 defaults to hybrid PQC and prioritizes P-384 as the
+classical fallback.
+---
+ Cargo.lock | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 64dcf6d..ea04030 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4390,9 +4390,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustls"
+-version = "0.23.46"
++version = "0.23.48"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
++checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
+ dependencies = [
+  "aws-lc-rs",
+  "once_cell",

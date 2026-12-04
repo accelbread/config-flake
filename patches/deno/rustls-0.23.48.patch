@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Archit Gupta <archit@accelbread.com>
+Date: Thu, 3 Dec 2026 20:45:01 -0800
+Subject: [PATCH] deps: Update rustls to 0.23.48
+
+Rustls 0.23.48 defaults to hybrid PQC and prioritizes P-384 as the
+classical fallback.
+---
+ Cargo.lock | 4 ++--
+ Cargo.toml | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 153f60e..7e20518 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -8916,9 +8916,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustls"
+-version = "0.23.40"
++version = "0.23.48"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ef86cd5876211988985292b91c96a8f2d298df24e75989a43a3c73f2d4d8168b"
++checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
+ dependencies = [
+  "aws-lc-rs",
+  "log",
+diff --git a/Cargo.toml b/Cargo.toml
+index aeed19f..2d9bf67 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -297,7 +297,7 @@ reqwest = { version = "=0.12.5", default-features = false, features = ["rustls-t
+ rpm = { version = "0.25.1", default-features = false, features = ["payload", "zstd-compression"] }
+ rstest = "0"
+ rusqlite = { version = "0.40.0", features = ["unlock_notify", "bundled", "session", "modern_sqlite", "limits", "backup", "fallible_uint"] } # "modern_sqlite": need sqlite >= 3.49.0 for some db configs; "fallible_uint": ToSql for u64/usize (needed when crates like deno_cache are published/built standalone, not just feature-unified via denokv_sqlite)
+-rustls = { version = "=0.23.40", default-features = false, features = ["logging", "std", "tls12", "aws_lc_rs"] }
++rustls = { version = "=0.23.48", default-features = false, features = ["logging", "std", "tls12", "aws_lc_rs"] }
+ rustls-pemfile = "2"
+ rustls-tokio-stream = "=0.8.0"
+ rustls-webpki = "0.103.16"

@@ -46,6 +46,11 @@ SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 [[annotations]]
+path = "syncthing/**"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "MPL-2.0"
+
+[[annotations]]
 path = [
   "webkitgtk_6_0/**",
   "parabolic/**",
@@ -53,6 +58,8 @@ path = [
   "gamescope/**",
   "nix-output-monitor/**",
   "haskellPackages/nix-derivation/**",
+  "deno/**",
+  "codex/**",
 ]
 SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "FSFAP"

@@ -4,9 +4,12 @@ final: prev:
 let
   inherit (builtins)
     filter
+    length
     mapAttrs
     path
     readDir
+    readFile
+    split
     ;
   inherit (prev.lib)
     concatMapStringsSep
@@ -15,24 +18,44 @@ let
     hasSuffix
     ;
 
+  getPatches =
+    dir: pkg:
+    filesystem.listFilesRecursive (dir + "/${pkg}")
+    |> filter (p: hasSuffix ".patch" p || hasSuffix ".mbx" p)
+    |> map (p: path { path = p; });
+
   applyPatches' =
     overrideArgFor: overrideFn: dir:
     readDir dir
     |> filterAttrs (_: v: v == "directory")
-    |> mapAttrs (
-      k: _:
-      filesystem.listFilesRecursive (dir + "/${k}")
-      |> filter (p: hasSuffix ".patch" p || hasSuffix ".mbx" p)
-      |> map (p: path { path = p; })
-      |> overrideArgFor
-      |> overrideFn k
-    );
+    |> mapAttrs (k: _: overrideFn k (overrideArgFor (getPatches dir k)));
 
   applyPatches = applyPatches' (
     ps: old: { patches = old.patches or [ ] ++ ps; }
   );
 
   patchDir = prev.src + /patches;
+
+  patchCargoLock =
+    pkg: hash:
+    pkg.overrideAttrs (old: {
+      cargoDeps = old.cargoDeps.overrideAttrs (depsOld: {
+        vendorStaging = depsOld.vendorStaging.overrideAttrs (stagingOld: {
+          patches =
+            stagingOld.patches or [ ]
+            ++ (
+              getPatches patchDir old.pname
+              |> filter (
+                patch:
+                readFile patch
+                |> split "\n(---|[+][+][+]) ([^\n\t]+/)?Cargo[.]lock(\t[^\n]*)?\r?\n"
+                |> (v: length v > 1)
+              )
+            );
+          outputHash = hash;
+        });
+      });
+    });
 in
 prev.lib.composeManyExtensions [
   (_: _: applyPatches (n: prev.${n}.overrideAttrs) patchDir)
@@ -113,6 +136,9 @@ prev.lib.composeManyExtensions [
     gnome-online-accounts = prev.gnome-online-accounts.overrideAttrs (old: {
       mesonFlags = old.mesonFlags ++ [ "-Dsysconfdir=/etc" ];
     });
+    fractal = patchCargoLock prev.fractal "sha256-JGe/IHTZ38u4lRpRzJEt8dFsKNFuwX8eMw1GlifNt/4=";
+    deno = patchCargoLock prev.deno "sha256-UQaa21gf6LNEIOa8FH9v4WPURcDsZQTHEHDfZuIPfE8=";
+    codex = patchCargoLock prev.codex "sha256-8mAVlG2xMLK2H4J+dLSMcSqGUYbu/86+4sj8e0oquGs=";
     nut = prev.nut.overrideAttrs (old: {
       postPatch = ">conf/Makefile.am";
       configureFlags = old.configureFlags ++ [

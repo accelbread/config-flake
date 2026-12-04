@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Archit Gupta <archit@accelbread.com>
+Date: Wed, 2 Dec 2026 22:25:47 -0800
+Subject: [PATCH] tlsutil: Require P-384/ML-KEM-1024 for sync connections
+
+Restrict sync TLS key exchange to SecP384r1MLKEM1024. GUI and other
+HTTPS connections retain their existing TLS configuration.
+---
+ lib/tlsutil/tlsutil.go | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/tlsutil/tlsutil.go b/lib/tlsutil/tlsutil.go
+index c6fc621..5948f6d 100644
+--- a/lib/tlsutil/tlsutil.go
++++ b/lib/tlsutil/tlsutil.go
+@@ -78,6 +78,7 @@ func SecureDefaultTLS13() *tls.Config {
+ 	return &tls.Config{
+ 		// TLS 1.3 is the minimum we accept
+ 		MinVersion:         tls.VersionTLS13,
++		CurvePreferences:   []tls.CurveID{tls.SecP384r1MLKEM1024},
+ 		ClientSessionCache: tls.NewLRUClientSessionCache(0),
+ 	}
+ }

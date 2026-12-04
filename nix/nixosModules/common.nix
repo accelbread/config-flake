@@ -38,6 +38,7 @@ in
     self.nixosModules.disks
     self.nixosModules.provisioning
     self.nixosModules.tailscale
+    self.nixosModules.crypto
     self.nixosModules.auto-nom
   ];
 
