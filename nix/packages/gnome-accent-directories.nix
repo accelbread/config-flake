@@ -7,13 +7,13 @@
 }:
 stdenvNoCC.mkDerivation (final: {
   pname = "gnome-accent-directories";
-  version = "0-unstable-2026-11-13";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "taiwbi";
     repo = final.pname;
-    rev = "e77764bdde75144e879474247dd923b20d461a37";
-    hash = "sha256-3xmvhAz/OMUGo2DOJSCGUusSHpGZqXVHT95o3wzV58I=";
+    rev = "abc393c2f0c341ffcb1f9a2ae7b0fdc551c64ab4";
+    hash = "sha256-x9sIl8bzGq+KAibjxcjYnIY4aY06glXRcTjhXW/CRQY=";
   };
 
   dontBuild = true;

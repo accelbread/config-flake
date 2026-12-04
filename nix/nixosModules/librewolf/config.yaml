@@ -30,7 +30,7 @@ prefs:
         - downloads-button
         - unified-extensions-button
         - reset-pbm-toolbar-button
-    currentVersion: 26
+    currentVersion: 28
   browser.urlbar.showSearchTerms.enabled: false
   browser.urlbar.suggest.history: false
   browser.urlbar.suggest.openpage: false

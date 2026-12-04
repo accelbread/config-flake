@@ -31,8 +31,8 @@
   },
   "ublock-origin": {
     "addonId": "uBlock0@raymondhill.net",
-    "version": "1.77.0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5290541/ublock_origin-1.77.0.xpi",
-    "hash": "sha256:894ea48dedd26a637ab98ba627ae70b7ed94798eabfd4b089f5e5e73524a24eb"
+    "version": "1.77.4",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi",
+    "hash": "sha256:5ffd52b863d5a02a639423e90252f7a7f8866c5599e360970f4d1f69dfc4b74a"
   }
 }
