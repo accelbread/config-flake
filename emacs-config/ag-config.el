@@ -1751,6 +1751,11 @@ used instead. OPTIONS sets server initialization options."
 (setopt Man-width-max nil
         Man-support-remote-systems t)
 
+(defun ag-man-init ()
+  "Apply configuration for a `Man-mode' buffer."
+  (visual-wrap-prefix-mode -1))
+
+(add-hook 'Man-mode-hook #'ag-man-init)
 (add-hook 'Man-mode-hook #'variable-pitch-mode)
 
 ;; Use monospace for lines with box-drawing characters
