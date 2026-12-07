@@ -608,6 +608,8 @@ in
           MEDIA_USB_SUPPORT = yes;
           PLAYSTATION_FF = yes;
           USB_ACM = module;
+          USB_NET_CDCETHER = module;
+          USB_NET_CDC_NCM = module;
           USB_NET_DRIVERS = module;
           USB_RTL8152 = module;
           USB_SERIAL = yes;
@@ -615,6 +617,7 @@ in
           USB_SERIAL_CP210X = module;
           USB_SERIAL_FTDI_SIO = module;
           USB_SERIAL_PL2303 = module;
+          USB_USBNET = module;
           USB_VIDEO_CLASS = module;
         };
         "defconfig junk" = {
