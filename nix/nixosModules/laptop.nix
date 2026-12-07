@@ -43,7 +43,7 @@
   hardware.bluetooth = {
     powerOnBoot = false;
     settings.General = {
-      PairableTimeout = 30;
+      PairableTimeout = 180;
       DiscoverableTimeout = 30;
     };
   };
