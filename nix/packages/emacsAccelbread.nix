@@ -4,7 +4,6 @@
   lib,
   writeText,
   emacs31-pgtk,
-  emacsPackagesFor,
   git,
   git-absorb,
   perl,
@@ -296,7 +295,7 @@ let
 
   baseEmacs = emacs31-pgtk;
 
-  emacsPackages = (emacsPackagesFor baseEmacs).overrideScope (
+  emacsPackages = baseEmacs.pkgs.overrideScope (
     lib.composeManyExtensions [
       (_: _: lib.genAttrs builtinLibs (_: emptyDirectory))
       configOverlay
