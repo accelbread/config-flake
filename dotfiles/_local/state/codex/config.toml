@@ -10,6 +10,7 @@ approvals_reviewer = "user"
 file_opener = "none"
 web_search = "disabled"
 cli_auth_credentials_store = "keyring"
+mcp_oauth_credentials_store = "keyring"
 check_for_update_on_startup = false
 
 developer_instructions = '''
@@ -25,8 +26,11 @@ available as `system`.
 api_key_model_discovery = true
 
 [mcp_servers.kagi]
-url = "http://127.0.0.1:25619/kagi/mcp"
+url = "https://mcp.kagi.com/mcp"
 enabled = true
+
+[mcp_servers.kagi.oauth]
+client_id = "393794653092071821"
 
 [tui]
 show_tooltips = false

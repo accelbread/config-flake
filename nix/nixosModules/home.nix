@@ -338,28 +338,6 @@ in
             Type = "oneshot";
           };
         };
-        local-api-proxy = { config, ... }: {
-          description = "Local proxy for authenticated APIs";
-          wantedBy = [ "graphical-session.target" ];
-          partOf = [ "graphical-session.target" ];
-          after = [
-            "graphical-session.target"
-            "dbus.socket"
-          ];
-          restartTriggers = [ config.serviceConfig.ExecStart ] ++ config.path;
-          path = [
-            pkgs.bash
-            pkgs.caddy
-            pkgs.libsecret
-          ];
-          serviceConfig = {
-            ExecStart = "${./homeFiles/local-api-proxy}";
-            Type = "exec";
-            Restart = "on-failure";
-            RestartPreventExitStatus = [ 78 ];
-            RestartSec = 5;
-          };
-        };
         gpg-agent = {
           description = "GnuPG cryptographic agent and passphrase cache";
           documentation = [ "man:gpg-agent(1)" ];
