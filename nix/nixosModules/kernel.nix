@@ -375,7 +375,7 @@ in
           DRM_PANIC = yes;
           DRM_PANIC_SCREEN = freeform "kmsg";
           DRM_SIMPLEDRM = yes;
-          FB = yes;
+          FB = no;
           FONTS = yes;
           FONT_8x16 = yes;
           FONT_TER16x32 = yes;

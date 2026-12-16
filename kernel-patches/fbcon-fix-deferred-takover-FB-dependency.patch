@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Archit Gupta <archit@accelbread.com>
+Date: Wed, 16 Dec 2026 13:45:28 +0530
+Subject: [PATCH] fbcon: Fix deferred takeover FB dependency
+
+Deferred takeover needs framebuffer console built-in, which nowadays is
+in FB_CORE, not FB. Fixing the dependency allows keeping deferred
+takeover while disabling legacy drivers.
+---
+ drivers/video/console/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/video/console/Kconfig b/drivers/video/console/Kconfig
+index 9f81af3506daa..a40f70cef193a 100644
+--- a/drivers/video/console/Kconfig
++++ b/drivers/video/console/Kconfig
+@@ -113,7 +113,7 @@ config FRAMEBUFFER_CONSOLE_ROTATION
+ 
+ config FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER
+ 	bool "Framebuffer Console Deferred Takeover"
+-	depends on FB=y && FRAMEBUFFER_CONSOLE && DUMMY_CONSOLE
++	depends on FB_CORE=y && FRAMEBUFFER_CONSOLE && DUMMY_CONSOLE
+ 	help
+ 	  If enabled this defers the framebuffer console taking over the
+ 	  console from the dummy console until the first text is displayed on
